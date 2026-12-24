@@ -3,9 +3,9 @@
 > 原生风格字幕 · 中文与双语 · 自定义车载电台 · 统一 MOD 设置 · 真实品牌名称  
 > Native-style subtitles, custom radio stations, unified settings and real-world brand labels.
 
-[下载 Alpha.2](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.2) · [历史 Alpha.1](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.1) · [全部版本](https://github.com/neversaywanan/VI-MOD/releases) · [问题反馈](https://github.com/neversaywanan/VI-MOD/issues)
+[下载 Alpha.3](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.3) · [历史 Alpha.2](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.2) · [历史 Alpha.1](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.1) · [全部版本](https://github.com/neversaywanan/VI-MOD/releases) · [问题反馈](https://github.com/neversaywanan/VI-MOD/issues)
 
-**当前版本：1.0 Alpha.2 / VISE 0.9.9**。这是非官方 GTA VI 社区 MOD 套件的 Windows x64 预发布版本，提供已构建的运行包，不是稳定版。仅适用于下方列明的测试环境。
+**当前版本：1.0 Alpha.3 / VISE 0.9.10**。这是非官方 GTA VI 社区 MOD 套件的 Windows x64 预发布版本，提供已构建的运行包，不是稳定版。仅适用于下方列明的测试环境。
 
 ## 01 · 项目介绍
 
@@ -16,7 +16,7 @@ VI-MOD 希望让游戏的字幕、音乐和设置融入原生界面，而不是�
 - **统一配置入口**：在游戏原生设置里的 MOD 标签页管理组件；支持手柄与键盘操作。
 - **轻量化品牌映射**：以名称替换为主，不替换车辆模型、纹理、物理或游戏经济。
 
-> 下方为 2026 年 12 月 23 日 Alpha.1 前后历史实机演示截图，部分文案和布局可能与 Alpha.2 有差异；酷狗及新版预览的独立实机截图待补。展示效果不代表所有场景必然命中，也不构成性能保证。
+> 下方为 2026 年 12 月 23 日 Alpha.1 前后历史实机演示截图，部分文案和布局可能与当前版本有差异；酷狗及新版预览的独立实机截图待补。展示效果不代表所有场景必然命中，也不构成性能保证。
 
 ## 02 · 模组与实机截图
 
@@ -32,7 +32,7 @@ VI-MOD 希望让游戏的字幕、音乐和设置融入原生界面，而不是�
   <img src="docs/screenshots/05-vi-sub-dispatch.jpg" width="72%" alt="VI-Sub 双语警情通报（历史实机）" />
 </p>
 
-Alpha.2 包含许可允许再分发的字体，原版游戏字幕数据库与游戏原字体不随包分发，支持通过随包本地导入工具准备兼容数据库，见安装章节。
+主包包含开源兼容字体；字幕数据库及配套字体可按下方资源导入说明单独准备。警情数据库不包含在资源附件中。
 
 ### VI-Netease-Radio · 网易云
 
@@ -78,11 +78,11 @@ VI-Radio-Manager 是三家电台的公共依赖，安装电台时不要单独移
 
 *该模组独立实机截图待补充，不使用其他车辆画面冒充品牌名映射展示。*
 
-> Alpha.2 包含以上七个 VI 组件与必要运行依赖。Alpha.1 历史版本只有六组件，不含酷狗。
+> Alpha.3 包含以上七个 VI 组件与必要运行依赖。Alpha.1 历史版本只有六组件，不含酷狗。
 
 ### 组件依赖与必装／选装说明
 
-Alpha.2 的一键安装器按发行清单完整安装和回滚，默认启用整套组件。独立图形更新器可在安装后启停可选组件并联动电台依赖，不删除共享资源；不要手动拆除共享目录。
+Alpha.3 推荐使用随包中文 BAT 一键安装，默认安装整套组件并保留回滚备份。不再提供 GUI 安装器；不要手动拆除共享目录。
 
 | 组件／依赖 | 安装属性 | 依赖或作用 |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Alpha.2 的一键安装器按发行清单完整安装和回滚，默认启用整
 
 **共享运行依赖：** 酷狗复用发行包 `VI-Radio/VI-QQ-Radio` 目录中的部分解码和扫码模块；该目录名不代表只供 QQ 使用。即使不启用 QQ 音乐电台，也不得手动删除这些共享文件。
 
-三家电台向 VI-Sub 提供可选的歌词快照，播放链路由 RadioManager 承担，不把 VI-Sub 作为混音依赖。整套七组件安装、重复安装及回滚通过隔离测试；对移除 VI-Sub 等选装组合不承诺全面实机验收。
+三家电台向 VI-Sub 提供可选的歌词快照，播放链路由 RadioManager 承担，不把 VI-Sub 作为混音依赖。整套七组件的安装、旧版迁移、重复安装及回滚通过隔离测试；对移除 VI-Sub 等选装组合不承诺全面实机验收。
 
 ```text
 VISE / ViceHook / Luau 运行组件（基础）
@@ -112,79 +112,101 @@ VISE / ViceHook / Luau 运行组件（基础）
 
 ## 03 · 下载、安装与使用
 
-### 支持范围
+**当前版本：Alpha.3（VISE 0.9.10）** · Windows x64 · 游戏 Build 1.0.2.1
 
-| 安装环境 | Alpha.2 当前测试状态 |
+| 测试环境 | 验证状态 |
 | --- | --- |
-| Windows 11 x64 · VODKA Launcher 0.9.2 | 七组件独立目录安装、重复安装、5856 文件哈希与回滚通过；FG 下四 HUD 恢复效果尚需实际验收 |
-| Windows 11 x64 · LMB Launcher 0.8.1 | 七组件独立目录安装、重复安装、5856 文件哈希与回滚通过；完整新包实机回归尚待 |
-| VISE 0.9.9 | 运行时锁定版本；核心文件哈希核验、原生设置双路径离线回归通过 |
-| 其他核心、游戏版本、操作系统 | 未验证，不建议直接安装 |
+| VODKA Launcher 0.9.2 | 已定位旧 A3 安装后 MOD 页缺失原因；新版 BAT 隔离安装、旧版迁移、重复安装与回滚通过，待完整实机验收 |
+| LMB Launcher 0.8.1 | 前序版本实机测试及安装验证通过；A3 修复包完整实机验收待完成 |
+| 其他核心或游戏版本 | 未验证 |
 
-历史 [Alpha.1](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.1) 面向 VODKA 0.9.1、LMB 0.8.1、VISE 0.9.8 六组件；当时前序实机测试、安装和回滚校验通过，未完成全量实机回归。上述 Alpha.2 开发目标不能反向认定为 Alpha.1 已兼容。
+### 下载
 
-酷狗启动标记已补齐（其实际接口编译目标 `0.9.8`，不是运行时 VISE 0.9.9）；三台电台启动标记精确字节校验通过。另有 9 项合成字幕数据库导入测试、酷狗 SDK C ABI 装载及三 ZIP 完整性检查通过。对应源码独立构建验证：6 个 ASI、7 个辅助 EXE、酷狗 SDK 均实际编译成功；VI-Real-Brand 构建产物逐字节一致。源码包 1304 文件逐项 SHA-256 校验通过，附 215 个 Cargo 依赖原始源码包、393 份原许可证、345 个精确依赖 URL 和校验值及可移植构建脚本。单项构建命令已验证；未一次性执行整个脚本，不承诺所有二进制逐字节复现。
+前往 [Alpha.3 发布页](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.3)：
 
-**隔离离线测试不等于整套新包实机验收。**
+- [VI-MOD 主包](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.3/VI-Series-1.0-alpha.3-vise0.9.10-BAT-Hotfix.zip)（约 147 MiB）：包含七个 MOD、配套 VISE 和运行环境。
+- [resources.zip](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.3/resources.zip)（约 25 MiB）：字幕及字体资源，**不含警情数据库**。
+- [对应源码包](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.3/VI-Series-1.0-alpha.3-Corresponding-Source-BAT-Hotfix.zip)（约 60 MiB）：仅供开发者，不需要下载即可玩。
 
-目标游戏 Build：1.0.2.1。包内文件名代表实际编译 ABI 或运行目标，不要自行重命名。不同硬件和驱动可能影响效果。
+### 1. 一键安装（推荐）
 
-### 下载（Alpha.2）
+1. 正常退出游戏及核心启动器，将主包完整解压至任意独立文件夹。
+2. 双击 `Install.bat`，按中文提示输入**目标核心目录**：
+   - VODKA：包含 `vodka.exe` 的目录，例如 `runtime\vodka`。
+   - LMB：包含 `larp.exe` 的目录，例如 `runtime\LMB\bin`。
+3. 输入 `Y` 确认即可。工具自动处理旧版 VI 文件、备份与安装，无需自行安装 Python。
 
-| 文件 | 用途与大小 |
+如需撤销，退出游戏后运行 `Rollback.bat`，输入安装时显示的备份目录。
+
+### 2. 手动安装
+
+适合熟悉文件管理的用户。先退出游戏及启动器，备份旧文件；目标目录仍然是上面指定的**核心 EXE 所在目录**，不是启动器总目录。把主包内以下内容直接复制到目标核心目录，保持原有层级：
+
+| 主包内容 | 复制位置及用途 |
 | --- | --- |
-| [主包](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-Series-1.0-alpha.2-vise0.9.9-public-20261224-r3.zip) · [SHA-256](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-Series-1.0-alpha.2-vise0.9.9-public-20261224-r3.zip.sha256) | 七组件＋合法开源字体、运行时依赖、安装／回滚／本地导入工具，约 146.0 MiB |
-| [资源附件](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-Series-1.0-alpha.2-Resources-OFL-local-import.zip) · [SHA-256](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-Series-1.0-alpha.2-Resources-OFL-local-import.zip.sha256) | 同一 OFL 字体及其许可、本地导入说明与空目录，约 6.0 MiB；不包含原版游戏字幕数据库 |
-| [对应源码包](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-Series-1.0-alpha.2-Corresponding-Source-r3.zip) · [SHA-256](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-Series-1.0-alpha.2-Corresponding-Source-r3.zip.sha256) | GPL 对应源码、构建脚本、依赖原始源码包及许可证，约 59.4 MiB；开发者使用，不用于日常安装 |
+| `ViceHook.dll`、`vise_core.dll`、`xinput1_4.dll`、`vise-bundle.json` | 核心根目录，配套 VISE 基础环境 |
+| `vise.ini` | 核心根目录；已有配置时先备份，保留原有有效配置 |
+| `profiles/` | 核心根目录，合并游戏版本及原生接口配置 |
+| `plugins/` | 核心根目录，合并六个 VI ASI、VISE Luau 插件及所需辅助文件 |
+| `scripts/` | 核心根目录，合并 HUD、真实品牌等 Luau 脚本及库 |
+| `VISub/`、`LeonidaSubEnhance/` | 核心根目录，字幕组件及运行依赖 |
+| `VI-Radio/`、`VI-QQ-Radio/`、`VI-KG-Radio/` | 核心根目录，三平台电台及共享运行依赖 |
+| `licenses/`、`NOTICE.md`、`LICENSE.txt`、`COPYING` | 保留随包许可与声明 |
 
-<details>
-<summary>SHA-256 校验值（点击展开）</summary>
+安装后的目录结构如下（以 VODKA 为例，LMB 的目标为 `runtime\LMB\bin`）：
 
-更新器：`F524ACE1DAE97BFA6DC6E8133722495A41E2159C7056BEEB0E40D35BC5386008`
+```text
+runtime/vodka/
+├── vodka.exe                   （用户原有文件）
+├── ViceHook.dll
+├── vise_core.dll
+├── xinput1_4.dll
+├── vise.ini
+├── vise-bundle.json
+├── profiles/
+├── plugins/
+├── scripts/
+├── VISub/
+├── LeonidaSubEnhance/
+├── VI-Radio/
+├── VI-QQ-Radio/
+└── VI-KG-Radio/
+```
 
-- 主包：`A80FCA170A379C924274C014BF1A1A616FD9947BD14461D44AB1D224EC5D8574`
-- 对应源码包：`E1439BDE089C1D25A9BE2D94944C6AC86D1967A8D2DC73E31CD0AA8D58A79A27`
-- 资源附件：`7A000CE14E32ABAE5A8C3AFDEA36C8837D69D8E26B0F161EEBC17A6DAAD61B8E`
+**旧版升级注意：** 如存在旧 A3 的 `packages/VI-MODS/`，推荐使用 BAT 自动迁移并备份；不要让旧 package 与新插件同时加载，也不要直接删除其中的账号、配置和字幕资源。不要覆盖不明第三方 DLL 或删除其他 MOD。不要把主包整体放进 `packages/`（VISE 的单包文件数量限制会导致 MOD 页无法加载）。
 
-</details>
+### 3. 资源导入
 
-[Alpha.1 → Alpha.2 完整更新日志](CHANGELOG.md)
+下载 [resources.zip](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.3/resources.zip) 并解压。打开解压后的 `resources/` 文件夹，将里面的 **`VISub/` 文件夹**复制到目标核心目录，与主包的 `VISub/` 合并：
 
-### GUI 图形更新器（可选）
+- VODKA：`runtime\vodka\VISub\`
+- LMB：`runtime\LMB\bin\VISub\`
 
-[更新器](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-MOD-Updater-1.0-alpha.2-win64.zip) · [SHA-256](https://github.com/neversaywanan/VI-MOD/releases/download/v1.0.0-alpha.2/VI-MOD-Updater-1.0-alpha.2-win64.zip.sha256)（约 53 KiB，含可执行文件、源码、构建脚本和 GPL 许可）。解压后运行 EXE，选 VODKA 或 LMB，检查同一 Releases 的最新公开版本，勾选可选组件，下载和校验后安装。必要依赖自动联动；支持本地 ZIP。独立工具无需放入游戏目录，不在游戏后台常驻。双端隔离安装与禁用／恢复验证通过，实际游戏功能仍需内测。
+不要把外层 `resources/` 整个复制进去。正确目录示例：
 
-### 一键安装（新手推荐）
+```text
+目标核心目录/
+└── VISub/
+    ├── fonts/
+    └── leonida-db/
+        ├── music/
+        ├── npc/
+        ├── radio/
+        └── police/
+```
 
-1. 确保已有可正常运行的合法游戏与受支持核心，**正常退出游戏及启动器**。
-2. 在 [Alpha.2 Releases](https://github.com/neversaywanan/VI-MOD/releases/tag/v1.0.0-alpha.2) 下载主包 ZIP 和对应 SHA-256 校验文件，将压缩包完整解压至短路径，例如 `D:\VI-Series-Alpha`，先阅读包内 `README.zh-CN.md`。
-3. 找到对应核心实际执行文件所在目录：
-   - **VODKA**：包含 `vodka.exe` 的目录。
-   - **LMB**：包含 `larp.exe` 的 **bin** 目录，而非外层启动器目录。
-4. 双击 `Install.cmd`，按提示填写核心目录。先检查安装预览和冲突提示；确认无误后输入 `YES`。
-5. 安装器会保存旧文件并校验写入结果。请记下备份目录，便于回滚。两套核心需要分别安装。
+资源附件包含配套字体及音乐歌词、路人、电台字幕数据，**不含警情数据库**。
 
-> 安装器检测到旧版重复插件或底层文件冲突时，请停止并联系作者；不要手动覆盖未知 DLL、删除原目录或关闭安全防护。包内附 `AI-Auto-Install.zh-CN.md`、`TEST-RESULTS.zh-CN.md`。
+如需警情字幕，请从 [Veyra-LocalizationPlus 原始警情数据库下载页](https://github.com/liusihang/Veyra-LocalizationPlus/releases/tag/localizationplus-db-2026.12.7) 下载 `LocalizationPlus-Database-Police-2026.12.7.zip`，按上游说明解压并将所需数据库放入：
 
-### 字体与原版字幕数据库
+- VODKA：`runtime\vodka\VISub\leonida-db\police\`
+- LMB：`runtime\LMB\bin\VISub\leonida-db\police\`
 
-Alpha.2 主包随附并安装 **Noto Sans SC Regular（400，SIL Open Font License 1.1）** 静态兼容字体和运行时依赖，但不能替代游戏内容和受版权保护的字幕数据库。**原版四路数据库不直接随包分发。**
+确认 `unified.subtitles.zh-Hans.sqlite` 位于此目录内；`police-metadata.sqlite` 为可选的增强元数据。缺少警情数据库时，其他组件仍可独立使用。
 
-双击主包内的 `Import-Subtitle-Resources.cmd`，按提示选择你已有合法来源且版本兼容的 LeonidaSub 数据库目录和游戏核心目录。工具按明确 SQLite 文件清单本地导入，不联网、不覆盖内容不同的文件。资源附件用于字体与本地导入说明的补充维护，主包已含同一字体与导入工具，一般无需另行下载。已有兼容数据库可以按安装说明重用；没有时，请参考 [LeonidaSub 官方 Releases](https://github.com/Rakanrkk/LeonidaSub/releases) 上游说明，在独立目录中准备有权使用的资源并通过本地导入工具使用。不要把原版 LeonidaSub 插件或其 Hook 复制到游戏目录。
+> 资源受原权利人保护，遵循上游许可与使用范围。请仅导入有权使用的资源；GPL 代码许可证不授予对第三方字体、游戏字幕、音乐或商标的权利。
 
-如缺少字幕数据库，原版电台对白、音乐、路人及警情对应功能可能不可用；不会伪造字幕。自定义电台歌词仍取决于当前授权歌曲的歌词源。无需游戏原字体，也不得擅自分发原版字体。
-
-
-
-### 进入游戏
-
-1. 正常进入存档，打开 **设置 → MOD**。
-2. 在字幕增强中选择语言、字号与颜色；3D 字幕按需开启。
-3. 在网易云／QQ 音乐／酷狗音乐中使用自己的手机扫码登录，确认授权后选歌单；进入车辆，打开原生电台轮盘，切换至对应平台。
-4. 初次缓冲可能需要等待。可按需要调整播放模式、音质及缓存；三平台边下边播默认开启；首次加载仍可能受缓存和网络影响。
-5. 如需卸载，正常退出后双击 `Rollback.cmd`，输入安装时的备份路径并确认。不要整目录删除游戏或核心。
-
-本发行包不包含游戏本体、核心启动器、原版游戏字体、原版版权字幕数据库、歌曲、个人账号、存档或着色器缓存，不提供破解或解锁无权限音乐；仅支持账号实际具备完整播放权限的歌曲。
+安装并导入资源后，正常启动游戏，进入 **设置 → MOD**，按需配置字幕、扫码登录电台并选择歌单。自定义电台仅使用账号有完整播放权限的音源。
 
 ## 04 · 上游参考及致谢
 
@@ -192,10 +214,10 @@ VI 系列基于社区工具、字幕数据库准备流程及实现思路持续�
 
 | 项目 | 在 VI 系列中的角色 |
 | --- | --- |
-| [VISE](https://github.com/letilav0/VISE) | MOD 运行框架、原生 UI 与 SDK（发行包目标 0.9.9；MIT） |
+| [VISE](https://github.com/letilav0/VISE) | MOD 运行框架、原生 UI 与 SDK（发行包运行时 0.9.10；MIT） |
 | [ViceHook](https://github.com/0x000NULL/vicehook) | 游戏原生接口与兼容层参考（MIT） |
 | [LeonidaSub](https://github.com/Rakanrkk/LeonidaSub) | 字幕系统与数据库准备上游（MIT） |
-| [Veyra-LocalizationPlus](https://github.com/liusihang/Veyra-LocalizationPlus) · [GameSub Overlay](https://github.com/jimokulou2-ops/gamesub-overlay) · [GTAVI-Radio-ZH](https://github.com/liusihang/GTAVI-Radio-ZH) | 字幕资源、原始翻译及 HUD 实现的贡献；资料不随本包分发，遵守各自许可 |
+| [Veyra-LocalizationPlus](https://github.com/liusihang/Veyra-LocalizationPlus) · [GameSub Overlay](https://github.com/jimokulou2-ops/gamesub-overlay) · [GTAVI-Radio-ZH](https://github.com/liusihang/GTAVI-Radio-ZH) | 字幕资源、原始翻译及 HUD 实现的贡献；资源遵守各自许可，警情数据库从上游单独获取 |
 | [GTA-VI-Spotify-Radio](https://github.com/c4k3ss/GTA-VI-Spotify-Radio) | 原生电台接入、播放架构参考；网易云实现源自其 v0.3.3（MIT） |
 | [NeteaseCloudMusicApiEnhanced](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced) | 网易云连接器依赖（包内 4.34.3，MIT） |
 | [qq-music-api](https://github.com/yakult-green-tea/qq-music-api) | QQ 音乐连接器依赖（包内 3.3.6，MIT） |
@@ -208,15 +230,15 @@ VI 系列基于社区工具、字幕数据库准备流程及实现思路持续�
 
 VI-MOD 自有代码采用 GPL-3.0-only；第三方组件仍遵循各自原许可。对应源码按许可要求单独提供，具体下载文件见 Release 资产。上游许可证与署名见发布包内 `licenses/`、对应依赖附带的许可证以及 `LeonidaSub-NOTICE.md`。代码许可证不等于游戏内容、字幕、音乐及商标的使用权；不同资源受各自权利人及平台许可约束。本项目非 Rockstar Games、网易云音乐、QQ 音乐、酷狗音乐官方产品，不代表其关联或认可。
 
-## 05 · 已知问题（Alpha.2）
+## 05 · 已知问题（Alpha.3）
 
 | 模块 | 仍需内测反馈的情况 |
 | --- | --- |
 | VI-Sub 警情 | 0 星可能漏报、晚报或显示周边后台事件；高星与收队语音需进一步验证 |
-| VI-Sub 歌词与 NPC | 重复歌词、长间奏、字幕同步与 3D 跟踪存在边界；缺少数据库或使用系统字体时显示效果可能不同 |
+| VI-Sub 歌词与 NPC | 重复歌词、长间奏、字幕同步与 3D 跟踪存在边界；已收到路人或音乐字幕开启后卡顿的反馈，仍待实机确认优化 |
 | 自定义电台 | 首曲缓冲较长、网络慢、快速切台、暂停恢复、歌曲交接偶发无声或异常；酷狗为新增实验组件，需单独验收 |
 | 登录与权限 | 二维码可能过期或刷新失败；会员账号不代表所有歌曲可播，无完整授权的音源会跳过 |
-| Native Settings / FG | 核心升级、不同分辨率／语言、其他 MOD 或补帧叠加可能造成菜单消失、按键穿透、布局或 HUD 闪烁；VODKA 四 HUD 消失已定位为 VISE FG 安全模式的回调判定，候选恢复真实 DX12 回调入口，尚待实机验收 |
+| Native Settings / FG | 核心升级、不同分辨率／语言、其他 MOD 或补帧叠加可能造成菜单消失、按键穿透、布局或 HUD 闪烁；A3 BAT 修复旧 package 文件数量超限导致的 MOD 页完全缺失；渲染与完整游戏回归仍待验收 |
 | 性能与稳定性 | 可能出现长帧、音频断续、兼容性或稳定性问题，尚无全量实机回归 |
 
 ### 反馈与支持
@@ -229,6 +251,6 @@ VI-MOD 自有代码采用 GPL-3.0-only；第三方组件仍遵循各自原许可
 
 ### English summary
 
-VI-MOD is an unofficial Windows x64 community enhancement suite for GTA VI. Alpha.2 targets seven components, including the new experimental Kugou station alongside NetEase and QQ Radio, VI-Sub, Radio Manager, Native Settings and Real Brand labels. The isolated installer, integrity and rollback tests passed for VODKA Launcher 0.9.2 and LMB Launcher 0.8.1 with VISE 0.9.9 (5,856 files per core); full gameplay regression is pending. The optional standalone updater is available in the same Release. Alpha.1 remains available separately. Download the release and checksum, quit the game and launcher, extract the ZIP and follow the included installation guide. The SIL OFL 1.1 Noto Sans SC compatible font and runtime dependencies are bundled, but game content, proprietary subtitle databases, original game fonts, songs and personal account data are not distributed. Use Import-Subtitle-Resources.cmd with locally obtained resources you have permission to use. Play only tracks available to your own authorized account.
+VI-MOD is an unofficial Windows x64 community enhancement suite for GTA VI. Alpha.3 bundles VISE 0.9.10 and seven components. The recommended installation is to extract the main archive, run Install.bat, and select the folder containing vodka.exe or larp.exe. Manual installation must preserve the root folder layout above. Extract resources.zip and merge its inner VISub folder into the core directory; police subtitles require the separate upstream database linked above. Install and rollback were tested in isolation; full gameplay validation remains pending. Play only tracks available to your own authorized account. Third-party resources remain subject to their respective rights and licenses.
 
 [Releases](https://github.com/neversaywanan/VI-MOD/releases) · [Issues](https://github.com/neversaywanan/VI-MOD/issues)
